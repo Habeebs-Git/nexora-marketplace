@@ -16,18 +16,13 @@
       "permanent": false
     },
     {
-      "source": "/(shop|categories|product|vendors|store|cart|checkout|wishlist|account|login|register|success)",
-      "destination": "/#/$1",
+      "source": "/:section(shop|categories|product|vendors|store|cart|checkout|wishlist|account|login|register|success)",
+      "destination": "/#/:section",
       "permanent": false
     },
     {
-      "source": "/(shop|categories|product|vendors|store|cart|checkout|wishlist|account|login|register|success)/:path+",
-      "destination": "/#/$1/:path+",
-      "permanent": false
-    },
-    {
-      "source": "/((?!assets/|images/|fonts/|pages/|vendor$|vendor/|admin$|admin/|favicon\\.ico$).*)",
-      "destination": "/#/404",
+      "source": "/:section(shop|categories|product|vendors|store|cart|checkout|wishlist|account|login|register|success)/:path+",
+      "destination": "/#/:section/:path+",
       "permanent": false
     }
   ],
@@ -41,15 +36,7 @@
       "destination": "/pages/vendor/index.html"
     },
     {
-      "source": "/vendor/",
-      "destination": "/pages/vendor/index.html"
-    },
-    {
       "source": "/admin",
-      "destination": "/pages/admin/index.html"
-    },
-    {
-      "source": "/admin/",
       "destination": "/pages/admin/index.html"
     }
   ]
