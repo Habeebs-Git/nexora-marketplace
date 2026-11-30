@@ -1,0 +1,14 @@
+{
+  "name": "nexora-marketplace",
+  "version": "1.0.0",
+  "description": "Nexora — A curated multi-vendor commerce marketplace demonstration",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "keywords": ["marketplace", "multi-vendor", "e-commerce", "demo"],
+  "author": "Evolve & Attract",
+  "license": "UNLICENSED"
+}

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": null,
+  "outputDirectory": ".",
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/vendor/:path+",
+      "destination": "/vendor#/:path+",
+      "permanent": false
+    },
+    {
+      "source": "/admin/:path+",
+      "destination": "/admin#/:path+",
+      "permanent": false
+    },
+    {
+      "source": "/(shop|categories|product|vendors|store|cart|checkout|wishlist|account|login|register|success)",
+      "destination": "/#/$1",
+      "permanent": false
+    },
+    {
+      "source": "/(shop|categories|product|vendors|store|cart|checkout|wishlist|account|login|register|success)/:path+",
+      "destination": "/#/$1/:path+",
+      "permanent": false
+    },
+    {
+      "source": "/((?!assets/|images/|fonts/|pages/|vendor$|vendor/|admin$|admin/|favicon\\.ico$).*)",
+      "destination": "/#/404",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/pages/index.html"
+    },
+    {
+      "source": "/vendor",
+      "destination": "/pages/vendor/index.html"
+    },
+    {
+      "source": "/vendor/",
+      "destination": "/pages/vendor/index.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/pages/admin/index.html"
+    },
+    {
+      "source": "/admin/",
+      "destination": "/pages/admin/index.html"
+    }
+  ]
+}
