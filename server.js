@@ -4,6 +4,7 @@ const path = require('path');
 
 const ROOT = __dirname;
 const PORT = process.env.PORT || 3000;
+const HOST = process.env.HOST || '0.0.0.0';
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -87,8 +88,8 @@ const server = http.createServer((req, res) => {
   return redirect(res, '/#/404');
 });
 
-server.listen(PORT, '127.0.0.1', () => {
-  console.log(`Nexora Marketplace running at http://localhost:${PORT}`);
+server.listen(PORT, HOST, () => {
+  console.log(`Nexora Marketplace running at http://localhost:${PORT} (bound to ${HOST}:${PORT})`);
   console.log(`  Storefront:    http://localhost:${PORT}/`);
   console.log(`  Vendor Portal: http://localhost:${PORT}/vendor`);
   console.log(`  Admin Console: http://localhost:${PORT}/admin`);

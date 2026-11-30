@@ -4,13 +4,13 @@ const {esc,icon}=NX;const $=s=>document.querySelector(s);
 const DS=window.DASH={};
 DS.route=()=>{const h=location.hash.replace(/^#\/?/,'')||'';const [p,qs]=h.split('?');const parts=p.split('/').filter(Boolean);return{name:parts[0]||'',parts,q:Object.fromEntries(new URLSearchParams(qs||''))}};
 DS.shell=({brand,side,nav,user,active,content,mobile})=>`<div class="dash">
- <aside class="side ${side}" id="side"><div style="padding:4px 10px 22px;display:flex;justify-content:space-between;align-items:center">${brand}<button class="icon-btn mob-x" id="closeSide" aria-label="Close menu" style="display:none">${icon('x')}</button></div>
+ <aside class="side ${side}" id="side"><div style="padding:4px 10px 16px;display:flex;justify-content:space-between;align-items:center;flex:none">${brand}<button class="icon-btn mob-x" id="closeSide" aria-label="Close menu" style="display:none">${icon('x')}</button></div>
   <nav class="nav" aria-label="Dashboard">${nav.map(n=>n.label?`<div class="nav-label">${esc(n.label)}</div>`:`<a href="#/${n.k}" class="${active===n.k?'active':''}">${icon(n.i)} ${esc(n.t)}${n.c?`<span class="pill-n">${n.c}</span>`:''}</a>`).join('')}</nav>
-  <div style="margin-top:auto;padding:14px 10px 0;border-top:1px solid ${side==='dark'?'#2C312F':'#E8E9E6'}">
+  <div style="flex:none;margin-top:auto;padding:12px 10px 0;border-top:1px solid ${side==='dark'?'#2C312F':'#E8E9E6'}">
    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">${user.avatar}<div style="min-width:0;flex:1"><div style="font-weight:500;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(user.name)}</div><div style="font-size:12px;opacity:.6">${esc(user.role)}</div></div></div>
    <div style="display:flex;gap:6px"><a href="/" data-portal class="btn btn-sm" style="flex:1;border:1px solid ${side==='dark'?'#2C312F':'#E8E9E6'};color:inherit">${icon('store','sm')} Storefront</a><button class="btn btn-sm" id="logout" style="border:1px solid ${side==='dark'?'#2C312F':'#E8E9E6'};color:inherit;background:none" aria-label="Sign out">${icon('logout','sm')}</button></div></div>
  </aside>
- <div class="dmain"><header class="dtop"><button class="icon-btn" id="openSide" aria-label="Open menu" style="display:none">${icon('menu')}</button><div id="crumb" style="font-weight:600;font-family:Manrope;font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></div><div style="margin-left:auto;display:flex;gap:6px;align-items:center;flex:none" id="topActs"></div></header>
+ <div class="dmain"><header class="dtop"><button class="icon-btn" id="openSide" aria-label="Open menu" style="display:none">${icon('menu')}</button><div id="crumb" style="font-weight:600;font-family:Manrope;font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></div><div style="margin-left:auto;display:flex;gap:6px;align-items:center;flex:none" id="topActs"></div><button class="icon-btn" id="topLogout" aria-label="Sign out" title="Sign out">${icon('logout','sm')}</button></header>
  <main class="dcontent nx-view" id="dc">${content}</main></div>
  ${mobile?`<nav class="mobile-bar" aria-label="Quick">${mobile.map(n=>`<a href="#/${n.k}" class="${active===n.k?'active':''}">${icon(n.i)}${esc(n.t)}</a>`).join('')}</nav>`:''}
 </div>`;
@@ -18,7 +18,7 @@ DS.bindShell=onLogout=>{const side=$('#side');const mq=matchMedia('(max-width:10
  const sync=()=>{$('#openSide').style.display=mq.matches?'inline-grid':'none';$('#closeSide').style.display=mq.matches?'inline-grid':'none'};sync();mq.onchange=sync;
  $('#openSide').onclick=()=>side.classList.add('open');$('#closeSide').onclick=()=>side.classList.remove('open');
  side.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>side.classList.remove('open')));
- $('#logout').onclick=onLogout;};
+ $('#logout').onclick=onLogout;$('#topLogout').onclick=onLogout;};
 document.addEventListener('nx:esc',()=>{const s=$('#side');s&&s.classList.remove('open')});
 DS.head=(title,sub,actions='')=>`<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px"><div><h1 style="font-size:26px;font-weight:700">${esc(title)}</h1>${sub?`<p class="muted" style="margin-top:2px">${sub}</p>`:''}</div><div style="display:flex;gap:8px;flex-wrap:wrap">${actions}</div></div>`;
 DS.kpi=(label,value,delta,ic)=>`<div class="card kpi"><div style="display:flex;justify-content:space-between;align-items:center"><span class="muted" style="font-size:13px">${esc(label)}</span><span class="muted">${icon(ic,'sm')}</span></div><div class="v">${value}</div>${delta?`<div class="d muted">${delta}</div>`:''}</div>`;

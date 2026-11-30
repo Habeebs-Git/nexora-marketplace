@@ -146,8 +146,8 @@ S.vendorCard=(v,dark)=>{const n=NX.visibleProducts().filter(p=>p.vendorId===v.id
 
 /* ---------- CATEGORIES ---------- */
 S.views.categories=()=>{S.title='Categories';const db=NX.db();const vis=NX.visibleProducts();
- return `<div class="container sec"><span class="eyebrow">Browse</span><h1 style="font-size:40px;font-weight:700;margin:8px 0 36px">All categories</h1>
- <div class="cats stagger" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))">${db.categories.filter(c=>!c.parent).map(c=>{const subs=db.categories.filter(s=>s.parent===c.id);
+ return `<div class="container sec"><span class="eyebrow">Browse</span><h1 style="font-size:clamp(28px,4vw,40px);font-weight:700;margin:8px 0 28px">All categories</h1>
+ <div class="cats-all stagger">${db.categories.filter(c=>!c.parent).map(c=>{const subs=db.categories.filter(s=>s.parent===c.id);
   return `<a class="cat" href="#/shop?cat=${c.id}">${img(c.img,c.name)}<div class="t" style="flex-direction:column;align-items:flex-start;gap:2px">${esc(c.name)}<small>${vis.filter(p=>NX.rootCat(p.cat)===c.id).length} products${subs.length?' · '+subs.map(s=>esc(s.name)).join(', '):''}</small></div></a>`}).join('')}</div></div>`};
 
 /* ---------- SHOP ---------- */
@@ -227,10 +227,10 @@ S.views.product=r=>{const p=NX.product(r.parts[1]);if(!p||!NX.visibleProducts().
    <p style="color:#4a4c4a;margin-bottom:26px">${esc(p.desc)}</p>
    ${p.variant?`<div style="margin-bottom:22px"><div class="label" style="margin-bottom:10px">${esc(p.variant.label)}: <span id="selVar" class="muted">${esc(p.variant.options[0])}</span></div><div style="display:flex;gap:8px;flex-wrap:wrap">${p.variant.options.map((o,i)=>`<button class="opt ${i?'':'on'}" data-opt="${esc(o)}">${esc(o)}</button>`).join('')}</div></div>`:''}
    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px"><div class="qty" aria-label="Quantity"><button data-q="-1" aria-label="Decrease">${icon('minus','sm')}</button><span id="qv">1</span><button data-q="1" aria-label="Increase">${icon('plus','sm')}</button></div>
-    <button class="btn btn-primary" id="addBtn" style="flex:1;min-width:180px" ${p.stock<=0?'disabled':''}>${icon('bag','sm')} Add to bag</button>
+    <button class="btn btn-primary" id="addBtn" style="flex:1;min-width:min(100%,180px)" ${p.stock<=0?'disabled':''}>${icon('bag','sm')} Add to bag</button>
     <button class="icon-btn wish ${S.wish.has(p.id)?'on':''}" data-wish="${p.id}" style="border:1px solid var(--line);width:44px;height:44px;background:#fff" aria-label="Wishlist">${icon('heart')}</button></div>
    <button class="btn btn-dark btn-block" id="buyBtn" ${p.stock<=0?'disabled':''}>Buy now</button>
-   <a href="#/store/${v.id}" class="card" style="display:flex;align-items:center;gap:14px;padding:16px;margin:28px 0 8px">${NX.vlogo(v,44)}<div style="flex:1"><div style="font-size:12px" class="muted">Sold and shipped by</div><div style="font-weight:600">${esc(v.name)}</div><div class="muted" style="font-size:12.5px">${esc(v.city)} · ${v.rating.toFixed(1)} rating</div></div>${icon('right')}</a>
+   <a href="#/store/${v.id}" class="card" style="display:flex;align-items:center;gap:14px;padding:16px;margin:28px 0 8px">${NX.vlogo(v,44)}<div style="flex:1;min-width:0"><div style="font-size:12px" class="muted">Sold and shipped by</div><div style="font-weight:600">${esc(v.name)}</div><div class="muted" style="font-size:12.5px">${esc(v.city)} · ${v.rating.toFixed(1)} rating</div></div>${icon('right')}</a>
    <div class="acc"><details open><summary>Delivery &amp; returns ${icon('down','sm')}</summary><p>Standard delivery ${money(NX.db().settings.shippingFee)} per vendor, free on orders over ${money(NX.db().settings.freeShipping)}. Free returns within 30 days.</p></details><details><summary>Category ${icon('down','sm')}</summary><p>${esc(NX.catName(NX.rootCat(p.cat)))}${NX.rootCat(p.cat)!==p.cat?' / '+esc(NX.catName(p.cat)):''}</p></details></div>
   </div></div>
   ${related.length?`<section style="margin-top:88px"><div class="sec-h"><div><span class="eyebrow">You may also like</span><h2>Related products</h2></div></div><div class="pgrid g4">${related.map(S.card).join('')}</div></section>`:''}
@@ -244,7 +244,7 @@ S.views.vendors=()=>{S.title='Featured vendors';const vs=NX.db().vendors.filter(
 S.views.store=r=>{const v=NX.vendor(r.parts[1]);if(!v||v.status!=='approved')return S.views.notfound();S.title=v.name;
  const ps=NX.visibleProducts().filter(p=>p.vendorId===v.id);
  return `<div style="background:#fff;border-bottom:1px solid var(--line)"><div class="container" style="padding-top:48px;padding-bottom:40px;display:flex;gap:24px;align-items:center;flex-wrap:wrap">${NX.vlogo(v,84)}<div style="flex:1;min-width:240px"><span class="eyebrow">Verified vendor · ${esc(v.city)}</span><h1 style="font-size:36px;font-weight:700;margin:6px 0">${esc(v.name)}</h1><p class="muted" style="max-width:600px">${esc(v.desc)}</p></div>
- <div style="display:flex;gap:32px"><div><b style="font-family:Manrope;font-size:22px">${ps.length}</b><div class="muted" style="font-size:13px">Products</div></div><div><b style="font-family:Manrope;font-size:22px">${v.rating.toFixed(1)}</b><div class="muted" style="font-size:13px">Rating</div></div><div><b style="font-family:Manrope;font-size:22px">${new Date(v.joined).getFullYear()}</b><div class="muted" style="font-size:13px">Joined</div></div></div></div></div>
+ <div style="display:flex;gap:20px 32px;flex-wrap:wrap"><div><b style="font-family:Manrope;font-size:22px">${ps.length}</b><div class="muted" style="font-size:13px">Products</div></div><div><b style="font-family:Manrope;font-size:22px">${v.rating.toFixed(1)}</b><div class="muted" style="font-size:13px">Rating</div></div><div><b style="font-family:Manrope;font-size:22px">${new Date(v.joined).getFullYear()}</b><div class="muted" style="font-size:13px">Joined</div></div></div></div></div>
  <div class="container sec">${ps.length?`<div class="pgrid g4">${ps.map(S.card).join('')}</div>`:`<div class="empty"><div class="ei">${icon('box')}</div>This store has no products listed yet.</div>`}</div>`};
 S.views.notfound=()=>{S.title='Not found';return `<div class="container empty" style="padding:120px 20px"><div class="ei">${icon('search')}</div><h1 style="color:var(--ink);font-size:28px">We couldn't find that page</h1><p style="margin:8px 0 22px">It may have been moved, or the item is no longer available.</p><a class="btn btn-primary" href="#/shop">Continue shopping</a></div>`};
 })();
